@@ -1,0 +1,17 @@
+# repo-defaults
+
+GitHub has no account-wide default for "Automatically delete head branches" or
+"Allow auto-merge". This repo runs a daily GitHub Actions workflow that turns
+both on for every non-archived repository I own (forks included).
+
+Inspired by [asottile/set-delete-branch-on-merge](https://github.com/asottile/set-delete-branch-on-merge).
+
+## Setup
+
+- create a fine-grained personal access token with access to **All repositories**
+  and the **Administration: Read and write** repository permission
+- add it as the repository secret `GH_TOKEN`
+- run the workflow manually once, or wait for the daily run
+
+Note: auto-merge can't be enabled on private repos on the GitHub Free plan;
+the API ignores it there.
