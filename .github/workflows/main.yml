@@ -14,7 +14,7 @@ jobs:
   set-defaults:
     runs-on: ubuntu-latest
     steps:
-    - name: enable delete-branch-on-merge and auto-merge on all owned repos
+    - name: enable delete-branch-on-merge, auto-merge and squash-only merging on all owned repos
       env:
         GH_TOKEN: ${{ secrets.GH_TOKEN }}
       run: |
@@ -23,5 +23,6 @@ jobs:
         while read -r repo; do
           gh api -X PATCH "repos/$repo" \
             -F delete_branch_on_merge=true -F allow_auto_merge=true \
-            --jq '"\(.full_name): delete_branch_on_merge=\(.delete_branch_on_merge) allow_auto_merge=\(.allow_auto_merge)"'
+            -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
+            --jq '"\(.full_name): delete_branch_on_merge=\(.delete_branch_on_merge) allow_auto_merge=\(.allow_auto_merge) squash_only=\(.allow_squash_merge and (.allow_merge_commit | not) and (.allow_rebase_merge | not))"'
         done
