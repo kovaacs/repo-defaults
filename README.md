@@ -1,5 +1,8 @@
 # repo-defaults
 
+[![set repo defaults](https://github.com/kovaacs/repo-defaults/actions/workflows/main.yml/badge.svg)](https://github.com/kovaacs/repo-defaults/actions/workflows/main.yml)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/main.yml)
+
 GitHub has no account-wide default for "Automatically delete head branches" or
 "Allow auto-merge". This repo runs a daily GitHub Actions workflow that turns
 both on for every non-archived repository I own (forks included).
